@@ -5,9 +5,7 @@ import logging
 import zipfile
 import tarfile
 
-HOME_CATALOG: str = "/home/dantoom/for_lab2" #стартовая директория
-LOG_FILE: str = "/home/dantoom/Документы/labs/lab2/logs_&_history/shell.log"
-HISTORY_FILE: str = "/home/dantoom/Документы/labs/lab2/logs_&_history/.history"
+from src.consts import *
 # LOG_FILE = "/var/log/python-lab-2/shell.log"
 # LOGGING_LEVEL: int = logging.DEBUG
 

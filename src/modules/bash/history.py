@@ -12,6 +12,9 @@ class CommandHISTORY:
 
     def command_history(self, args: List[str], current_dir: str):
         self.history_file = HISTORY_FILE
+
+        if args[0] == None:
+            raise ValueError("Напишите конечное количество строк вывода для истории. Ожидаемый формат history <число комманд(int)>")
         
         if not os.path.exists(self.history_file):
             with open(self.history_file, 'w', encoding='utf-8') as f:
@@ -40,9 +43,8 @@ class CommandHISTORY:
             n = len(commands)
         
         result = []
-        start_index = len(commands) - n + 1
-        for i, cmd in enumerate(commands[-n:], start=start_index):
-            result.append(f"{i}: {cmd}")
+        for cmd in commands[-n:]:
+            result.append(f"{cmd}")
         
         return "\n".join(result)
 

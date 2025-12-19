@@ -51,17 +51,23 @@ class CommandRM:
                 raise ValueError("Нельзя удалять корневой или родительский каталог")
             else:
                 path = make_path(current_dir=current_dir, path=path_to_remove)
-                try:
-                    if os.path.exists(path):
-                        shutil.rmtree(path)
-                        return f"Директория '{path}' и все её содержимое удалены"
-                        
-                    else:
-                        return f"Директория '{path}' не существует"
-                        
-                except Exception as e:
-                    print(f"Ошибка при удалении '{path}': {e}")
-                    return False
+                print(f"Вы уверены что хотите удалить директорию {path} со всем ее содержимым? [Y/n]\n")
+                ans = input("Ваш ответ: ")
+                if ans == "Y":
+                    try:
+                        if os.path.exists(path):
+                            shutil.rmtree(path)
+                            return f"Директория '{path}' и все её содержимое удалены"
+                            
+                        else:
+                            return f"Директория '{path}' не существует"
+                            
+                    except Exception as e:
+                        print(f"Ошибка при удалении '{path}': {e}")
+                        return False
+                
+                elif ans == "n":
+                    return f""
         else:
             path_to_remove = args[0]
             path = make_path(path=path_to_remove, current_dir=current_dir)

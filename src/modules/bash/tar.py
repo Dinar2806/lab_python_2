@@ -130,7 +130,9 @@ class CommandUNTAR:
         
         except PermissionError:
             return f"Ошибка: Нет прав доступа для распаковки архива"
+        
         except tarfile.ReadError:
             return f"Ошибка: Файл поврежден или не является TAR.GZ архивом"
+        
         except Exception as e:
             return f"Ошибка при распаковке TAR.GZ архива: {e}"

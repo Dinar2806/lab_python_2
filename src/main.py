@@ -7,6 +7,7 @@ import logging
 from src.modules.bash.ls import CommandLS
 from src.modules.valid_and_path_ops import *
 from src.modules.full_cycle import FullCycle
+from src.consts import *
 
 
 
